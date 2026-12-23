@@ -4,7 +4,7 @@ import TextField from '@mui/material/TextField';
 import './AddProduct.css';
 
 const AddProduct = () => {
-    const BACKEND_URL = ["https://","onlineshopping-backend-1-oi2n", ".onrender.com"].join(""); 
+    const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
        const [product, setProduct] = useState({
         name: "Leather Wallet",
         category: "Wallet",
@@ -134,7 +134,7 @@ const AddProduct = () => {
     const handleSubmit = async (e) => {
         e.preventDefault(); // Stops page from reloading
         try {
-            await axios.post("http://onrender.com", product);
+            await axios.post("https://onlineshopping-backend-1-oi2n.onrender.com/addProduct", product);
             alert("Product Added Successfully!");
         } catch (err) {
             console.error(err);
