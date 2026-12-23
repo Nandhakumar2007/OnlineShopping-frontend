@@ -5,12 +5,16 @@ import './Category.css';
 const Category = () => {
     const [products, setProducts] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState("All");
+    const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
 
     useEffect(() => {
-        axios.get("http://localhost:5000/products")
+        axios.get(`${BACKEND_URL}/products`)
             .then((res) => {
-                setProducts(res.data)})
-            .catch((err) => {console.log(err);});
+                setProducts(res.data);
+            })
+            .catch((err) => {
+                console.log(err);
+            });
     }, []);
 
     const addToCart = (item) => {
