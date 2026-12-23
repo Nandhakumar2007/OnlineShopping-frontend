@@ -4,7 +4,7 @@ import './Shop.css';
 
 const Shop = () => {
     const [products, setProducts] = useState([]);
-    const BACKEND_URL = "https://onrender.com";
+    const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
 
     useEffect(() => {
         axios.get(`${BACKEND_URL}/products`)

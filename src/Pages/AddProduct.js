@@ -4,8 +4,8 @@ import TextField from '@mui/material/TextField';
 import './AddProduct.css';
 
 const AddProduct = () => {
-        const BACKEND_URL = "https://onrender.com";
-    const [product, setProduct] = useState({
+    const BACKEND_URL = ["https://","onlineshopping-backend-1-oi2n", ".onrender.com"].join(""); 
+       const [product, setProduct] = useState({
         name: "Leather Wallet",
         category: "Wallet",
         price: "1000",
