@@ -6,7 +6,7 @@ const Shop = () => {
     const [products, setProducts] = useState([]);
 
     useEffect(() => {
-        axios.get("http://localhost:5000/products")
+        axios.get("http:onrender.com")
             .then((res) => {
                 setProducts(res.data);
             })

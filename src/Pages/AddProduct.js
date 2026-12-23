@@ -133,7 +133,7 @@ const AddProduct = () => {
     const handleSubmit = async (e) => {
         e.preventDefault(); // Stops page from reloading
         try {
-            await axios.post("http://localhost:5000/addProduct", product);
+            await axios.post("http://onrender.com", product);
             alert("Product Added Successfully!");
         } catch (err) {
             console.error(err);
