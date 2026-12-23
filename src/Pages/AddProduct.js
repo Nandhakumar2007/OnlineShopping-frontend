@@ -3,18 +3,18 @@ import axios from 'axios';
 import TextField from '@mui/material/TextField';
 import './AddProduct.css';
 
-const AddProduct=()=>{
-    const [product,setProduct]=useState({
-        name:"Leather Wallet",
-        category:"Wallet",
-        price:"1000",
-        discountedPrice:"700",
-        offerPercentage:"30",
-        ratings:"4.5",
-        ratingUsers:"50",
-        image:"https://cdn.cartpe.in/images/category_image_sm/6a2bd28384d08.png",
-        description:"Black leather wallet",
-        stock:"10"
+const AddProduct = () => {
+    const [product, setProduct] = useState({
+        name: "Leather Wallet",
+        category: "Wallet",
+        price: "1000",
+        discountedPrice: "700",
+        offerPercentage: "30",
+        ratings: "4.5",
+        ratingUsers: "50",
+        image: "https://cdn.cartpe.in/images/category_image_sm/6a2bd28384d08.png",
+        description: "Black leather wallet",
+        stock: "10"
     },
     {
         name:"Women's Shoes",
@@ -126,33 +126,44 @@ const AddProduct=()=>{
     },
 );
 
-    const handleChange=(e)=>{
-        setProduct({...product,[e.target.name]:e.target.value});
+    const handleChange = (e) => {
+        setProduct({ ...product, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit=async()=>{
-        await axios.post("http://localhost:5000/addProduct", product);
+    const handleSubmit = async (e) => {
+        e.preventDefault(); // Stops page from reloading
+        try {
+            await axios.post("http://localhost:5000/addProduct", product);
+            alert("Product Added Successfully!");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to add product. Check console.");
+        }
     };
 
     return (
-        <div>
-            <div className="textField">
-                <TextField onChange={handleChange} name="name" value={product.name} label="product Name" />
-                <TextField onChange={handleChange} name="category" value={product.category} label="Category" />
-                <TextField onChange={handleChange} name="price" value={product.price} label="price" />
-                <TextField onChange={handleChange} name="discountedPrice" value={product.discountedPrice} label="DiscountedPrice" />
-                <TextField onChange={handleChange} name="offerPercentage" value={product.offerPercentage} label="offerPercentage" />
-            </div>
+        <div className="form-box">
+            <h2>Add Product</h2>
+            {/* Form wraps all inputs and the submit button */}
+            <form onSubmit={handleSubmit}>
+                <div className="textField">
+                    <TextField onChange={handleChange} name="name" value={product.name} label="Product Name" />
+                    <TextField onChange={handleChange} name="category" value={product.category} label="Category" />
+                    <TextField onChange={handleChange} name="price" value={product.price} label="Price" />
+                    <TextField onChange={handleChange} name="discountedPrice" value={product.discountedPrice} label="Discounted Price" />
+                    <TextField onChange={handleChange} name="offerPercentage" value={product.offerPercentage} label="Offer Percentage" />
+                </div>
 
-            <div className="textField">
-                <TextField onChange={handleChange} name="ratings" value={product.ratings} label="ratings" />
-                <TextField onChange={handleChange} name="ratingUsers" value={product.ratingUsers} label="ratingUsers" />
-                <TextField onChange={handleChange} name="image" value={product.image} label="image" />
-                <TextField onChange={handleChange} name="description" value={product.description} label="description" />
-                <TextField onChange={handleChange} name="stock" value={product.stock} label="stock" />
-            </div>
+                <div className="textField">
+                    <TextField onChange={handleChange} name="ratings" value={product.ratings} label="Ratings" />
+                    <TextField onChange={handleChange} name="ratingUsers" value={product.ratingUsers} label="Rating Users" />
+                    <TextField onChange={handleChange} name="image" value={product.image} label="Image" />
+                    <TextField onChange={handleChange} name="description" value={product.description} label="Description" />
+                    <TextField onChange={handleChange} name="stock" value={product.stock} label="Stock" />
+                </div>
 
-            <button onClick={handleSubmit}>Add Product</button>
+                <button type="submit" className="submit-btn">Add Product</button>
+            </form>
         </div>
     );
 };
