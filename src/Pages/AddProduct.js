@@ -4,6 +4,7 @@ import TextField from '@mui/material/TextField';
 import './AddProduct.css';
 
 const AddProduct = () => {
+        const BACKEND_URL = "https://onrender.com";
     const [product, setProduct] = useState({
         name: "Leather Wallet",
         category: "Wallet",
