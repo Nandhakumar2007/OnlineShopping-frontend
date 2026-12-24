@@ -5,10 +5,10 @@ import './Search.css';
 const Search = () => {
     const [products, setProducts] = useState([]);
     const [searchText, setSearchText] = useState("");
-    const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
+   // const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
 
     useEffect(() => {
-        axios.get("https://", "onlineshopping-backend-1-oi2n", ".onrender.com"/products)
+        axios.get("https://onlineshopping-backend-1-oi2n.onrender.com"/products)
             .then((res) => {
                 setProducts(res.data);
             })
