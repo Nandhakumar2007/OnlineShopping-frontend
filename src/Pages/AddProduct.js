@@ -134,7 +134,7 @@ const AddProduct = () => {
     const handleSubmit = async (e) => {
         e.preventDefault(); // Stops page from reloading
         try {
-            await axios.post("https://onlineshopping-backend-1-oi2n.onrender.com/addProduct", product);
+            await axios.post("https://", "onlineshopping-backend-1-oi2n", ".onrender.com/addProduct", product);
             alert("Product Added Successfully!");
         } catch (err) {
             console.error(err);

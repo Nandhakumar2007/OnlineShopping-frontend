@@ -8,7 +8,7 @@ const Category = () => {
     const BACKEND_URL = ["https://", "onlineshopping-backend-1-oi2n", ".onrender.com"].join("");
 
     useEffect(() => {
-        axios.get(`${BACKEND_URL}/products`)
+        axios.get("https://", "onlineshopping-backend-1-oi2n", ".onrender.com"/products)
             .then((res) => {
                 setProducts(res.data);
             })
